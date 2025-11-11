@@ -29,3 +29,6 @@ const defaultDiscoveryTimeout = 500;
 /// because on some Android devices this is the only IP range
 /// that can receive UDP multicast messages.
 const defaultMulticastGroup = '224.0.0.167';
+
+const defaultMulticastGroupV6 = 'ff18::4748:ae0d:12fe:167'; /// todo? figure out what about multicast to specify
+/// maybe https://www.catchpoint.com/benefits-of-ipv6/ipv6-multicast-address

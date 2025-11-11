@@ -371,9 +371,41 @@ class MockPersistenceService extends _i1.Mock
       ) as String);
 
   @override
+  String getMulticastGroupV6() => (super.noSuchMethod(
+        Invocation.method(
+          #getMulticastGroupV6,
+          [],
+        ),
+        returnValue: _i7.dummyValue<String>(
+          this,
+          Invocation.method(
+            #getMulticastGroupV6,
+            [],
+          ),
+        ),
+        returnValueForMissingStub: _i7.dummyValue<String>(
+          this,
+          Invocation.method(
+            #getMulticastGroupV6,
+            [],
+          ),
+        ),
+      ) as String);
+
+  @override
   _i4.Future<void> setMulticastGroup(String? group) => (super.noSuchMethod(
         Invocation.method(
           #setMulticastGroup,
+          [group],
+        ),
+        returnValue: _i4.Future<void>.value(),
+        returnValueForMissingStub: _i4.Future<void>.value(),
+      ) as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> setMulticastGroupV6(String? group) => (super.noSuchMethod(
+        Invocation.method(
+          #setMulticastGroupV6,
           [group],
         ),
         returnValue: _i4.Future<void>.value(),

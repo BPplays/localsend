@@ -18,6 +18,7 @@ final settingsProvider = NotifierProvider<SettingsService, SettingsState>((ref) 
   if (_listEq(syncState.networkWhitelist, next.networkWhitelist) &&
       _listEq(syncState.networkBlacklist, next.networkBlacklist) &&
       syncState.multicastGroup == next.multicastGroup &&
+      syncState.multicastGroupV6 == next.multicastGroupV6 &&
       syncState.discoveryTimeout == next.discoveryTimeout) {
     return;
   }
@@ -26,6 +27,7 @@ final settingsProvider = NotifierProvider<SettingsService, SettingsState>((ref) 
         networkWhitelist: next.networkWhitelist,
         networkBlacklist: next.networkBlacklist,
         multicastGroup: next.multicastGroup,
+        multicastGroupV6: next.multicastGroupV6,
         discoveryTimeout: next.discoveryTimeout,
       ));
 });
@@ -46,6 +48,7 @@ class SettingsService extends PureNotifier<SettingsState> {
         networkWhitelist: _persistence.getNetworkWhitelist(),
         networkBlacklist: _persistence.getNetworkBlacklist(),
         multicastGroup: _persistence.getMulticastGroup(),
+        multicastGroupV6: _persistence.getMulticastGroupV6(),
         destination: _persistence.getDestination(),
         saveToGallery: _persistence.isSaveToGallery(),
         saveToHistory: _persistence.isSaveToHistory(),
@@ -130,6 +133,13 @@ class SettingsService extends PureNotifier<SettingsState> {
 
   Future<void> setMulticastGroup(String group) async {
     await _persistence.setMulticastGroup(group);
+    state = state.copyWith(
+      multicastGroup: group,
+    );
+  }
+
+  Future<void> setMulticastGroupV6(String group) async {
+    await _persistence.setMulticastGroupV6(group);
     state = state.copyWith(
       multicastGroup: group,
     );

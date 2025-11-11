@@ -18,6 +18,7 @@ class SettingsState with SettingsStateMappable {
   final List<String>? networkWhitelist; // null = disabled
   final List<String>? networkBlacklist; // null = disabled
   final String multicastGroup;
+  final String multicastGroupV6;
   final String? destination; // null = default
   final bool saveToGallery; // only Android, iOS
   final bool saveToHistory;
@@ -46,6 +47,7 @@ class SettingsState with SettingsStateMappable {
     required this.networkWhitelist,
     required this.networkBlacklist,
     required this.multicastGroup,
+    required this.multicastGroupV6,
     required this.destination,
     required this.saveToGallery,
     required this.saveToHistory,

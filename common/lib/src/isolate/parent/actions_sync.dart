@@ -48,12 +48,14 @@ class IsolateSyncSettingsAction extends ReduxAction<IsolateController, ParentIso
   final List<String>? networkWhitelist;
   final List<String>? networkBlacklist;
   final String multicastGroup;
+  final String multicastGroupV6;
   final int discoveryTimeout;
 
   IsolateSyncSettingsAction({
     required this.networkWhitelist,
     required this.networkBlacklist,
     required this.multicastGroup,
+    required this.multicastGroupV6,
     required this.discoveryTimeout,
   });
 
@@ -64,6 +66,7 @@ class IsolateSyncSettingsAction extends ReduxAction<IsolateController, ParentIso
         networkWhitelist: networkWhitelist,
         networkBlacklist: networkBlacklist,
         multicastGroup: multicastGroup,
+        multicastGroupV6: multicastGroupV6,
         discoveryTimeout: discoveryTimeout,
       ),
     ));

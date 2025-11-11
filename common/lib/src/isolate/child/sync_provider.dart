@@ -22,11 +22,15 @@ class SyncState with SyncStateMappable {
   final List<String>? networkWhitelist;
   final List<String>? networkBlacklist;
   final ProtocolType protocol;
+  final bool ipv6Enabled;
+  final bool ipv4Enabled;
   final String multicastGroup;
+  final String multicastGroupV6;
   final int discoveryTimeout;
 
   final bool serverRunning;
   final bool download;
+
 
   SyncState({
     required this.init,
@@ -39,7 +43,11 @@ class SyncState with SyncStateMappable {
     required this.networkWhitelist,
     required this.networkBlacklist,
     required this.protocol,
+    required this.ipv6Enabled,
+    required this.ipv4Enabled,
+    required this.multicastGroupV6,
     required this.multicastGroup,
+    required this.multicastGroupV6,
     required this.discoveryTimeout,
     required this.serverRunning,
     required this.download,
@@ -47,7 +55,7 @@ class SyncState with SyncStateMappable {
 
   @override
   String toString() {
-    return 'SyncState(securityContext: <SecurityContext>, deviceInfo: $deviceInfo, alias: $alias, port: $port, networkWhitelist: $networkWhitelist, networkBlacklist: $networkBlacklist, protocol: $protocol, multicastGroup: $multicastGroup, discoveryTimeout: $discoveryTimeout, serverRunning: $serverRunning, download: $download)';
+    return 'SyncState(securityContext: <SecurityContext>, deviceInfo: $deviceInfo, alias: $alias, port: $port, networkWhitelist: $networkWhitelist, networkBlacklist: $networkBlacklist, protocol: $protocol, multicastGroup: $multicastGroup, multicastGroupV6: $multicastGroupV6, discoveryTimeout: $discoveryTimeout, serverRunning: $serverRunning, download: $download)';
   }
 }
 

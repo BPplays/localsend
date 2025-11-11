@@ -48,6 +48,9 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
   static String _$multicastGroup(SettingsState v) => v.multicastGroup;
   static const Field<SettingsState, String> _f$multicastGroup =
       Field('multicastGroup', _$multicastGroup);
+  static String _$multicastGroupV6(SettingsState v) => v.multicastGroupV6;
+  static const Field<SettingsState, String> _f$multicastGroupV6 =
+      Field('multicastGroupV6', _$multicastGroupV6);
   static String? _$destination(SettingsState v) => v.destination;
   static const Field<SettingsState, String> _f$destination =
       Field('destination', _$destination);
@@ -112,6 +115,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     #networkWhitelist: _f$networkWhitelist,
     #networkBlacklist: _f$networkBlacklist,
     #multicastGroup: _f$multicastGroup,
+    #multicastGroupV6: _f$multicastGroupV6,
     #destination: _f$destination,
     #saveToGallery: _f$saveToGallery,
     #saveToHistory: _f$saveToHistory,
@@ -142,6 +146,7 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
         networkWhitelist: data.dec(_f$networkWhitelist),
         networkBlacklist: data.dec(_f$networkBlacklist),
         multicastGroup: data.dec(_f$multicastGroup),
+        multicastGroupV6: data.dec(_f$multicastGroupV6),
         destination: data.dec(_f$destination),
         saveToGallery: data.dec(_f$saveToGallery),
         saveToHistory: data.dec(_f$saveToHistory),
@@ -228,6 +233,7 @@ abstract class SettingsStateCopyWith<$R, $In extends SettingsState, $Out>
       List<String>? networkWhitelist,
       List<String>? networkBlacklist,
       String? multicastGroup,
+      String? multicastGroupV6,
       String? destination,
       bool? saveToGallery,
       bool? saveToHistory,
@@ -283,6 +289,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
           Object? networkWhitelist = $none,
           Object? networkBlacklist = $none,
           String? multicastGroup,
+          String? multicastGroupV6,
           Object? destination = $none,
           bool? saveToGallery,
           bool? saveToHistory,
@@ -310,6 +317,7 @@ class _SettingsStateCopyWithImpl<$R, $Out>
         if (networkWhitelist != $none) #networkWhitelist: networkWhitelist,
         if (networkBlacklist != $none) #networkBlacklist: networkBlacklist,
         if (multicastGroup != null) #multicastGroup: multicastGroup,
+        if (multicastGroupV6 != null) #multicastGroupV6: multicastGroupV6,
         if (destination != $none) #destination: destination,
         if (saveToGallery != null) #saveToGallery: saveToGallery,
         if (saveToHistory != null) #saveToHistory: saveToHistory,
@@ -344,6 +352,8 @@ class _SettingsStateCopyWithImpl<$R, $Out>
       networkBlacklist:
           data.get(#networkBlacklist, or: $value.networkBlacklist),
       multicastGroup: data.get(#multicastGroup, or: $value.multicastGroup),
+      multicastGroupV6:
+          data.get(#multicastGroupV6, or: $value.multicastGroupV6),
       destination: data.get(#destination, or: $value.destination),
       saveToGallery: data.get(#saveToGallery, or: $value.saveToGallery),
       saveToHistory: data.get(#saveToHistory, or: $value.saveToHistory),

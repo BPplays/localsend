@@ -453,6 +453,17 @@ class SettingsTab extends StatelessWidget {
                             },
                           ),
                         ),
+
+                        _SettingsEntry(
+                          label: t.settingsTab.network.multicastGroupV6,
+                          child: TextFieldTv(
+                            name: t.settingsTab.network.multicastGroupV6,
+                            controller: vm.multicastControllerV6,
+                            onChanged: (s) async {
+                              await ref.notifier(settingsProvider).setMulticastGroupV6(s);
+                            },
+                          ),
+                        ),
                       AnimatedCrossFade(
                         crossFadeState: vm.settings.port != defaultPort ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                         duration: const Duration(milliseconds: 200),

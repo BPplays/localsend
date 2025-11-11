@@ -47,6 +47,11 @@ class SettingsTabVmMapper extends ClassMapperBase<SettingsTabVm> {
   static const Field<SettingsTabVm, TextEditingController>
       _f$multicastController =
       Field('multicastController', _$multicastController);
+  static TextEditingController _$multicastControllerV6(SettingsTabVm v) =>
+      v.multicastControllerV6;
+  static const Field<SettingsTabVm, TextEditingController>
+      _f$multicastControllerV6 =
+      Field('multicastControllerV6', _$multicastControllerV6);
   static SettingsState _$settings(SettingsTabVm v) => v.settings;
   static const Field<SettingsTabVm, SettingsState> _f$settings =
       Field('settings', _$settings);
@@ -139,6 +144,7 @@ class SettingsTabVmMapper extends ClassMapperBase<SettingsTabVm> {
     #portController: _f$portController,
     #timeoutController: _f$timeoutController,
     #multicastController: _f$multicastController,
+    #multicastControllerV6: _f$multicastControllerV6,
     #settings: _f$settings,
     #serverState: _f$serverState,
     #deviceInfo: _f$deviceInfo,
@@ -167,6 +173,7 @@ class SettingsTabVmMapper extends ClassMapperBase<SettingsTabVm> {
         portController: data.dec(_f$portController),
         timeoutController: data.dec(_f$timeoutController),
         multicastController: data.dec(_f$multicastController),
+        multicastControllerV6: data.dec(_f$multicastControllerV6),
         settings: data.dec(_f$settings),
         serverState: data.dec(_f$serverState),
         deviceInfo: data.dec(_f$deviceInfo),
@@ -251,6 +258,7 @@ abstract class SettingsTabVmCopyWith<$R, $In extends SettingsTabVm, $Out>
       TextEditingController? portController,
       TextEditingController? timeoutController,
       TextEditingController? multicastController,
+      TextEditingController? multicastControllerV6,
       SettingsState? settings,
       ServerState? serverState,
       DeviceInfoResult? deviceInfo,
@@ -299,6 +307,7 @@ class _SettingsTabVmCopyWithImpl<$R, $Out>
           TextEditingController? portController,
           TextEditingController? timeoutController,
           TextEditingController? multicastController,
+          TextEditingController? multicastControllerV6,
           SettingsState? settings,
           Object? serverState = $none,
           DeviceInfoResult? deviceInfo,
@@ -325,6 +334,8 @@ class _SettingsTabVmCopyWithImpl<$R, $Out>
         if (timeoutController != null) #timeoutController: timeoutController,
         if (multicastController != null)
           #multicastController: multicastController,
+        if (multicastControllerV6 != null)
+          #multicastControllerV6: multicastControllerV6,
         if (settings != null) #settings: settings,
         if (serverState != $none) #serverState: serverState,
         if (deviceInfo != null) #deviceInfo: deviceInfo,
@@ -357,6 +368,8 @@ class _SettingsTabVmCopyWithImpl<$R, $Out>
           data.get(#timeoutController, or: $value.timeoutController),
       multicastController:
           data.get(#multicastController, or: $value.multicastController),
+      multicastControllerV6:
+          data.get(#multicastControllerV6, or: $value.multicastControllerV6),
       settings: data.get(#settings, or: $value.settings),
       serverState: data.get(#serverState, or: $value.serverState),
       deviceInfo: data.get(#deviceInfo, or: $value.deviceInfo),

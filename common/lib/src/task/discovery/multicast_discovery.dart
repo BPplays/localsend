@@ -41,12 +41,27 @@ class MulticastService {
       final streamController = StreamController<Device>();
       final syncState = _ref.read(syncProvider);
 
-      final sockets = await _getSockets(
-        whitelist: syncState.networkWhitelist,
-        blacklist: syncState.networkBlacklist,
-        multicastGroup: syncState.multicastGroup,
-        port: syncState.port,
-      );
+      final socketsV6 = syncState.ipv6Enabled
+          ? await _getSockets(
+              whitelist: syncState.networkWhitelist,
+              blacklist: syncState.networkBlacklist,
+              multicastGroup: syncState.multicastGroupV6,
+              port: syncState.port,
+            )
+          : <_SocketResult>[];
+
+      final socketsV4 = syncState.ipv4Enabled
+          ? await _getSockets(
+              whitelist: syncState.networkWhitelist,
+              blacklist: syncState.networkBlacklist,
+              multicastGroup: syncState.multicastGroup,
+              port: syncState.port,
+            )
+          : <_SocketResult>[];
+
+
+      final sockets = [...socketsV6, ...socketsV4];
+
       for (final socket in sockets) {
         socket.socket.listen((_) {
           final datagram = socket.socket.receive();
@@ -73,7 +88,7 @@ class MulticastService {
           }
         });
         _logger.info(
-          'Bind UDP multicast port (ip: ${socket.interface.addresses.map((a) => a.address).toList()}, group: ${syncState.multicastGroup}, port: ${syncState.port})',
+          'Bind UDP multicast port (ip: ${socket.interface.addresses.map((a) => a.address).toList()}, group: ${syncState.multicastGroup}, groupV6: ${syncState.multicastGroupV6}, port: ${syncState.port})',
         );
       }
 
@@ -106,17 +121,41 @@ class MulticastService {
   /// Sends an announcement which triggers a response on every LocalSend member of the network.
   Future<void> sendAnnouncement() async {
     final syncState = _ref.read(syncProvider);
-    final sockets = await _getSockets(
-      whitelist: syncState.networkWhitelist,
-      blacklist: syncState.networkBlacklist,
-      multicastGroup: syncState.multicastGroup,
-    );
+
+    final socketsV6 = syncState.ipv6Enabled
+        ? await _getSockets(
+            whitelist: syncState.networkWhitelist,
+            blacklist: syncState.networkBlacklist,
+            multicastGroup: syncState.multicastGroupV6,
+            port: syncState.port,
+          )
+        : <_SocketResult>[];
+
+    final socketsV4 = syncState.ipv4Enabled
+        ? await _getSockets(
+            whitelist: syncState.networkWhitelist,
+            blacklist: syncState.networkBlacklist,
+            multicastGroup: syncState.multicastGroup,
+            port: syncState.port,
+          )
+        : <_SocketResult>[];
+
     final dto = _getMulticastDto(announcement: true);
     for (final wait in [100, 500, 2000]) {
       await sleepAsync(wait);
 
       _logger.info('Announce via UDP');
-      for (final socket in sockets) {
+
+      for (final socket in socketsV6) {
+        try {
+          socket.socket.send(dto, InternetAddress(syncState.multicastGroupV6), syncState.port);
+          socket.socket.close();
+        } catch (e) {
+          _logger.warning('Could not send multicast message', e);
+        }
+      }
+
+      for (final socket in socketsV4) {
         try {
           socket.socket.send(dto, InternetAddress(syncState.multicastGroup), syncState.port);
           socket.socket.close();
@@ -139,13 +178,37 @@ class MulticastService {
     } catch (e) {
       // Fallback: Answer with UDP
       final syncState = _ref.read(syncProvider);
-      final sockets = await _getSockets(
-        whitelist: syncState.networkWhitelist,
-        blacklist: syncState.networkBlacklist,
-        multicastGroup: syncState.multicastGroup,
-      );
+
+      final socketsV6 = syncState.ipv6Enabled
+          ? await _getSockets(
+              whitelist: syncState.networkWhitelist,
+              blacklist: syncState.networkBlacklist,
+              multicastGroup: syncState.multicastGroupV6,
+              port: syncState.port,
+            )
+          : <_SocketResult>[];
+
+      final socketsV4 = syncState.ipv4Enabled
+          ? await _getSockets(
+              whitelist: syncState.networkWhitelist,
+              blacklist: syncState.networkBlacklist,
+              multicastGroup: syncState.multicastGroup,
+              port: syncState.port,
+            )
+          : <_SocketResult>[];
+
       final dto = _getMulticastDto(announcement: false);
-      for (final socket in sockets) {
+
+      for (final socket in socketsV6) {
+        try {
+          socket.socket.send(dto, InternetAddress(syncState.multicastGroupV6), syncState.port);
+          socket.socket.close();
+        } catch (e) {
+          _logger.warning('Could not send multicast message', e);
+        }
+      }
+
+      for (final socket in socketsV4) {
         try {
           socket.socket.send(dto, InternetAddress(syncState.multicastGroup), syncState.port);
           socket.socket.close();
@@ -210,8 +273,13 @@ Future<List<_SocketResult>> _getSockets({
   final sockets = <_SocketResult>[];
   for (final interface in interfaces) {
     try {
-      final socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, port ?? 0);
-      socket.joinMulticast(InternetAddress(multicastGroup), interface);
+      final mAddr = InternetAddress(multicastGroup);
+      final socket = await RawDatagramSocket.bind(
+      mAddr.type == InternetAddressType.IPv6
+        ? InternetAddress.anyIPv6
+        : InternetAddress.anyIPv4,
+      port ?? 0);
+      socket.joinMulticast(mAddr, interface);
       sockets.add(_SocketResult(interface, socket));
     } catch (e) {
       _logger.warning(

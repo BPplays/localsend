@@ -128,7 +128,7 @@ Future<RefenaContainer> preInit(List<String> args) async {
     } else if (defaultTargetPlatform == TargetPlatform.macOS) {
       startHidden = await isLaunchedAsLoginItem() && await getLaunchAtLoginMinimized();
     }
-    
+
     doWhenWindowReady(() {
       if (startHidden) {
         unawaited(hideToTray());
@@ -176,6 +176,7 @@ Future<RefenaContainer> preInit(List<String> args) async {
           networkBlacklist: settings.networkBlacklist,
           protocol: settings.https ? ProtocolType.https : ProtocolType.http,
           multicastGroup: settings.multicastGroup,
+          multicastGroupV6: settings.multicastGroupV6,
           discoveryTimeout: settings.discoveryTimeout,
           serverRunning: true,
           download: false,

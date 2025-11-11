@@ -75,6 +75,7 @@ const _networkWhitelistKey = 'ls_network_whitelist';
 const _networkBlacklistKey = 'ls_network_blacklist';
 const _timeoutKey = 'ls_timeout';
 const _multicastGroupKey = 'ls_multicast_group';
+const _multicastGroupKeyV6 = 'ls_multicast_groupV6';
 const _destinationKey = 'ls_destination';
 const _saveToGallery = 'ls_save_to_gallery';
 const _saveToHistory = 'ls_save_to_history';
@@ -371,8 +372,16 @@ class PersistenceService {
     return _prefs.getString(_multicastGroupKey) ?? defaultMulticastGroup;
   }
 
+  String getMulticastGroupV6() {
+    return _prefs.getString(_multicastGroupKeyV6) ?? defaultMulticastGroupV6;
+  }
+
   Future<void> setMulticastGroup(String group) async {
     await _prefs.setString(_multicastGroupKey, group);
+  }
+
+  Future<void> setMulticastGroupV6(String group) async {
+    await _prefs.setString(_multicastGroupKeyV6, group);
   }
 
   String? getDestination() {

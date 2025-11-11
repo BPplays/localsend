@@ -682,6 +682,7 @@ class TranslationsSettingsTabNetworkEn {
       'You might not be detected by other devices because you are using a custom port. (default: ${defaultPort})';
   String get encryption => 'Encryption';
   String get multicastGroup => 'Multicast address';
+  String get multicastGroupV6 => 'Multicast address IPv6';
   String multicastGroupWarning({required Object defaultMulticast}) =>
       'You might not be detected by other devices because you are using a custom multicast address. (default: ${defaultMulticast})';
 }
